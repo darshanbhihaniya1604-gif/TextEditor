@@ -4,7 +4,7 @@ export default function TextForm(props) {
 
     //make buttons here
     const handleOnChange =(event)=>{
-        console.log("On Change");
+        
         setText(event.target.value);
     }
 
@@ -48,7 +48,7 @@ export default function TextForm(props) {
       props.green === "green"
         ? "#118118"
         : props.mode === "dark"
-        ? "#9897e1"
+        ? "#15446ad8"
         : "white",
 
     color:
@@ -69,16 +69,16 @@ export default function TextForm(props) {
       props.green === "green"
         ? "#118118"
         : props.mode === "dark"
-        ? "#9897e1"
+        ? "#15446ad8"
         : "white",
 
     color:
       props.green === "green" || props.mode === "dark"
         ? "white"
-        : "black",}}>
+        : "black"}}>
         <h2>Your Text Summary</h2>
-        <p>{text.split("  ").length} words and {text.length} characters</p>
-        <p>{0.008*text.split("  ").length} Minutes read</p>
+        <p>{text.split(" ").filter((element)=>{return element.length !==0 }).length} words and {text.length} characters</p>
+        <p>{0.008*text.split(" ").filter((element)=>{return element.length !==0 }).length} Minutes read</p>
         <h3>Preview</h3>
         <p>{text}</p>
         <p>{text.trim()=== "" ? 0 : text.split(/["\n"]+/).filter(sentence => sentence.trim()!=="").length} Sentences</p>

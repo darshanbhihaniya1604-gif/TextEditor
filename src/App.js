@@ -1,9 +1,10 @@
 import './App.css';
-//import About from './components/About';
+import About from './components/About';
 import Navbar from "./components/Navbar";
 import TextForm from "./components/TextForm";
 import Alert from "./components/Alert";
 import { useState } from 'react';
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 function App() {
 
@@ -47,16 +48,20 @@ const toggleGreen =()=>{
   }
 
   return (
-    <div className = "App">
+    
     <>
+    <Router>
        <Navbar title="TextEditor" Home="HOME" About="ABOUT US" mode={mode} toggleMode={toggleMode} green={green} toggleGreen={toggleGreen}/>
        <Alert alert = {alert}/>
     <div>
-       <TextForm heading="Enter text to edit" mode={mode} toggleMode={toggleMode} green={green} toggleGreen={toggleGreen} showAlert={showAlert}/>
+      <Routes>
+            <Route exact path = "/about" element={<About mode={mode} green={green}/>}/>
+            <Route exact path = "/" element = {<TextForm heading="Enter text to edit" mode={mode} toggleMode={toggleMode} green={green} toggleGreen={toggleGreen} showAlert={showAlert}/>}/>
+      </Routes>
      </div>
-  {/* <About/> */}
+     </Router> 
     </>
-    </div>
+    
   );
 }
 
