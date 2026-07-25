@@ -56,7 +56,7 @@ const toggleGreen =()=>{
     <div>
       <Routes>
             <Route exact path = "/about" element={<About mode={mode} green={green}/>}/>
-            <Route exact path = "/" element = {<TextForm heading="Enter text to edit" mode={mode} toggleMode={toggleMode} green={green} toggleGreen={toggleGreen} showAlert={showAlert}/>}/>
+            <Route exact path = "/" element = {<TextForm heading="TextEditor - Word counter , Character counter , Remove extra spaces | Try text utils" mode={mode} toggleMode={toggleMode} green={green} toggleGreen={toggleGreen} showAlert={showAlert}/>}/>
       </Routes>
      </div>
      </Router> 

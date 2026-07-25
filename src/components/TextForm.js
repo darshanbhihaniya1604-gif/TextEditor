@@ -1,6 +1,7 @@
 import React ,{useState} from 'react'
 
 export default function TextForm(props) {
+  
 
     //make buttons here
     const handleOnChange =(event)=>{
@@ -38,12 +39,13 @@ export default function TextForm(props) {
       props.showAlert("Copied to Clipboard","sucess");
     };
 
-    const [text, setText] =useState("enter text here");
+    const [text, setText] =useState("");
 
   return (
     <>
     <div>
     <div className="container mb-3">
+    <h1 className = 'mb-4'>{props.heading}</h1>
     <textarea className="form-control my-3" id="myBox" rows="8" value={text} onChange={handleOnChange} style ={{backgroundColor:
       props.green === "green"
         ? "#118118"
@@ -57,11 +59,11 @@ export default function TextForm(props) {
         : "black",}}></textarea>
     </div>
     
-    <button type="button" className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={handleUp}>Convert to Uppercase</button>
-    <button type="button" className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={handleLow}>Convert to Lowercase</button>
-    <button type="button" className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={handleClear}>Clear Text</button>
-    <button type="button" className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={handleSpeak}>Speak Text</button>
-    <button type="button" className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={ControlCopy}>Copy Text</button>
+    <button type="button" disabled={text.length===0} className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={handleUp}>Convert to Uppercase</button>
+    <button type="button" disabled={text.length===0} className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={handleLow}>Convert to Lowercase</button>
+    <button type="button" disabled={text.length===0} className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={handleClear}>Clear Text</button>
+    <button type="button" disabled={text.length===0} className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={handleSpeak}>Speak Text</button>
+    <button type="button" disabled={text.length===0} className={`btn ${props.green === "green" ? "btn-success" : "btn-primary"} mx-3 my-3`} onClick={ControlCopy}>Copy Text</button>
 
     </div>
 
@@ -80,7 +82,7 @@ export default function TextForm(props) {
         <p>{text.split(" ").filter((element)=>{return element.length !==0 }).length} words and {text.length} characters</p>
         <p>{0.008*text.split(" ").filter((element)=>{return element.length !==0 }).length} Minutes read</p>
         <h3>Preview</h3>
-        <p>{text}</p>
+        <p>{text.length>0?text:"Nothing to preview"}</p>
         <p>{text.trim()=== "" ? 0 : text.split(/["\n"]+/).filter(sentence => sentence.trim()!=="").length} Sentences</p>
     </div>
         </>
