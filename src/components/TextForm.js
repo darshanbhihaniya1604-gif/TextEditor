@@ -45,7 +45,7 @@ export default function TextForm(props) {
     <>
     <div>
     <div className="container mb-3">
-    <h1 className = 'mb-4'>{props.heading}</h1>
+    <h1 className = 'mb-4' style={{color:props.mode==="dark"?"white":"black"}}>{props.heading}</h1>
     <textarea className="form-control my-3" id="myBox" rows="8" value={text} onChange={handleOnChange} style ={{backgroundColor:
       props.green === "green"
         ? "#118118"
